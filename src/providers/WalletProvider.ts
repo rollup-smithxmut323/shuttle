@@ -9,22 +9,25 @@ export interface WalletProvider {
   initializing: boolean;
   initialized: boolean;
   init(): Promise<void>;
-  connect(chainId: string): Promise<WalletConnection>;
-  simulate: (messages: TransactionMsg[], wallet: WalletConnection) => Promise<SimulateResult>;
-  broadcast(
-    messages: TransactionMsg[],
-    wallet: WalletConnection,
-    feeAmount?: string | null,
-    gasLimit?: string | null,
-    memo?: string | null,
-  ): Promise<BroadcastResult>;
-  sign(
-    messages: TransactionMsg[],
-    wallet: WalletConnection,
-    feeAmount?: string | null,
-    gasLimit?: string | null,
-    memo?: string | null,
-  ): Promise<SigningResult>;
+  connect(options: { chainId: string }): Promise<WalletConnection>;
+  disconnect(options: { wallet: WalletConnection }): Promise<void>;
+  simulate: (options: { messages: TransactionMsg[]; wallet: WalletConnection }) => Promise<SimulateResult>;
+  broadcast(options: {
+    messages: TransactionMsg[];
+    wallet: WalletConnection;
+    feeAmount?: string | null;
+    gasLimit?: string | null;
+    memo?: string | null;
+    mobile?: boolean;
+  }): Promise<BroadcastResult>;
+  sign(options: {
+    messages: TransactionMsg[];
+    wallet: WalletConnection;
+    feeAmount?: string | null;
+    gasLimit?: string | null;
+    memo?: string | null;
+    mobile?: boolean;
+  }): Promise<SigningResult>;
 }
 
 export default WalletProvider;
