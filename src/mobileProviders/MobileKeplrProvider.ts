@@ -96,6 +96,8 @@ export const MobileKeplrProvider = class MobileKeplrProvider implements MobileWa
       method: "keplr_enable_wallet_connect_v1",
       params: [network.chainId],
     });
+
+    this.enabledChains[network.chainId] = true;
   }
 
   async getAccounts({ chainId }: { chainId: string }): Promise<KeplrAccount[]> {
