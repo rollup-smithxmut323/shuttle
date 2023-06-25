@@ -79,18 +79,6 @@ export class CosmosWalletConnect implements MobileProviderAdapter {
       return this.accounts[network.chainId];
     }
 
-    console.log(
-      "getAccounts",
-      await this.walletConnect.request({
-        topic: this.walletConnectSession.topic,
-        chainId: `cosmos:${network.chainId}`,
-        request: {
-          method: "cosmos_getAccounts",
-          params: {},
-        },
-      }),
-    );
-
     return await this.walletConnect.request({
       topic: this.walletConnectSession.topic,
       chainId: `cosmos:${network.chainId}`,
@@ -109,7 +97,6 @@ export class CosmosWalletConnect implements MobileProviderAdapter {
       throw new Error("Wallet Connect is not available");
     }
 
-    console.group(provider.id, "getWalletConnection");
     this.accounts[network.chainId] = await this.getAccounts({ network });
 
     if (!this.accounts[network.chainId] || this.accounts[network.chainId].length === 0) {
@@ -117,17 +104,6 @@ export class CosmosWalletConnect implements MobileProviderAdapter {
     }
 
     const account = this.accounts[network.chainId][0];
-    console.log("walletConnection", {
-      id: `provider:${provider.id}:network:${network.chainId}:address:${account.address}`,
-      providerId: provider.id,
-      account: {
-        address: account.address,
-        pubkey: account.pubkey,
-        algo: account.algo as Algo,
-      },
-      network,
-    });
-    console.groupEnd();
 
     return {
       id: `provider:${provider.id}:network:${network.chainId}:address:${account.address}`,
@@ -196,7 +172,7 @@ export class CosmosWalletConnect implements MobileProviderAdapter {
   }
 
   async sign(
-    provider: WalletMobileProvider,
+    _provider: WalletMobileProvider,
     {
       network,
       messages,
@@ -241,23 +217,6 @@ export class CosmosWalletConnect implements MobileProviderAdapter {
       }
     }
 
-    console.group(provider.id, "sign");
-    console.log(
-      "sign",
-      await this.walletConnect.request({
-        topic: this.walletConnectSession.topic,
-        chainId: `cosmos:${network.chainId}`,
-        request: {
-          method: "cosmos_signAmino",
-          params: {
-            signerAddress: wallet.account.address,
-            signDoc,
-          },
-        },
-      }),
-    );
-    console.groupEnd();
-
     const signResponse = (await this.walletConnect.request({
       topic: this.walletConnectSession.topic,
       chainId: `cosmos:${network.chainId}`,
@@ -277,3 +236,5 @@ export class CosmosWalletConnect implements MobileProviderAdapter {
     });
   }
 }
+
+export default CosmosWalletConnect;
