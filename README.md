@@ -5,7 +5,7 @@
 ![npm-typescript]
 [![License][github-license]][github-license-url]
 
-Shuttle is an open-source npm package designed to turn wallet connections into a plug-and-play Lego brick for Cosmos dApps.
+Shuttle is open-source npm package designed to turn wallet connections into a plug-and-play Lego brick for Cosmos dApps.
 
 ## Docs
 
@@ -24,8 +24,6 @@ npm install @delphi-labs/shuttle
 ```tsx
 import { ShuttleProvider } from "@delphi-labs/shuttle";
 
-const WC_PROJECT_ID = "...";
-
 const providers = [
   // ...
 ];
@@ -37,7 +35,6 @@ const mobileProviders = [
 function App() {
   return (
     <ShuttleProvider
-      walletConnectProjectId={WC_PROJECT_ID}
       providers={providers}
       mobileProviders={mobileProviders}
       // Add the following prop if you want wallet connections
@@ -135,8 +132,16 @@ function Header() {
 
 ### Install
 
+Install dependencies in the raw way:
+
 ```bash
-npm install
+npm install && cd packages/core && npm install && cd ../../packages/react && npm install && cd ../../packages/vue && npm install && cd ../..
+```
+
+Or use the makefile:
+
+```bash
+make install
 ```
 
 ### Test
@@ -163,11 +168,11 @@ npm run lint
 npm run build
 ```
 
-### Publish
+<!-- ### Publish
 
 ```bash
 npm publish
-```
+``` -->
 
 [npm-url]: https://www.npmjs.com/package/@delphi-labs/shuttle
 [npm-image]: https://img.shields.io/npm/v/@delphi-labs/shuttle
