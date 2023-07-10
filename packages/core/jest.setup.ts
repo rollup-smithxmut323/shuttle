@@ -1,3 +1,4 @@
+// @ts-nocheck
 import * as util from "util";
 
 Object.defineProperty(window, "TextEncoder", {
