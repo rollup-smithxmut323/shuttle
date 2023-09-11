@@ -4,9 +4,7 @@ import WalletExtensionProvider from "./WalletExtensionProvider";
 
 declare global {
   interface Window {
-    ethereum?: EthereumWindow & {
-      on: (event: string, callback: (data: any) => void) => void;
-    };
+    ethereum?: EthereumWindow;
   }
 }
 
